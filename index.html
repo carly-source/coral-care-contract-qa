@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coral Care — Provider Contract Q&A</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f0f4f8;
+    color: #1a2b3c;
+    min-height: 100vh;
+  }
+
+  .app {
+    max-width: 900px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0e7c6b, #14a890);
+    padding: 24px 32px;
+    color: white;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 4px 20px rgba(14,124,107,0.25);
+  }
+
+  header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  header p {
+    font-size: 14px;
+    opacity: 0.85;
+    margin-top: 4px;
+  }
+
+  .chat-area {
+    flex: 1;
+    padding: 20px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .message {
+    max-width: 85%;
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-size: 15px;
+    line-height: 1.6;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .bot-msg {
+    background: white;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .user-msg {
+    background: #0e7c6b;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+
+  .message strong { font-weight: 600; }
+
+  .message .section-ref {
+    display: inline-block;
+    background: #e8f5f2;
+    color: #0e7c6b;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+
+  .user-msg .section-ref {
+    background: rgba(255,255,255,0.2);
+    color: white;
+  }
+
+  .quick-questions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 16px 8px;
+  }
+
+  .quick-questions button {
+    background: white;
+    border: 1.5px solid #d1dce6;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-family: inherit;
+    color: #1a2b3c;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .quick-questions button:hover {
+    border-color: #0e7c6b;
+    background: #e8f5f2;
+    color: #0e7c6b;
+  }
+
+  .input-area {
+    padding: 16px;
+    background: white;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .input-area input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1.5px solid #d1dce6;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .input-area input:focus {
+    border-color: #0e7c6b;
+  }
+
+  .input-area button {
+    background: #0e7c6b;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .input-area button:hover { background: #096b5c; }
+
+  .typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 14px 18px;
+    align-self: flex-start;
+    background: white;
+    border-radius: 16px;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .typing-indicator span {
+    width: 8px; height: 8px;
+    background: #b0bec5;
+    border-radius: 50%;
+    animation: bounce 1.4s infinite;
+  }
+
+  .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+  }
+
+  .disclaimer {
+    text-align: center;
+    font-size: 11px;
+    color: #8a9ab5;
+    padding: 8px 16px 16px;
+  }
+
+  .category-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8a9ab5;
+    padding: 8px 16px 0;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>🪸 Coral Care Contract Assistant</h1>
+    <p>Ask any question about the Provider Independent Contractor Agreement</p>
+  </header>
+
+  <div class="chat-area" id="chatArea">
+    <div class="message bot-msg">
+      Hi there! I'm here to help you quickly find answers about the <strong>Coral Care Provider Independent Contractor Agreement</strong>. You can type a question below or tap one of the common questions to get started.
+    </div>
+  </div>
+
+  <div class="category-label">Common Questions</div>
+  <div class="quick-questions" id="quickQ">
+    <button onclick="askQuick(this)">How does compensation work?</button>
+    <button onclick="askQuick(this)">How do I terminate the contract?</button>
+    <button onclick="askQuick(this)">What are my onboarding requirements?</button>
+    <button onclick="askQuick(this)">Do I get malpractice insurance?</button>
+    <button onclick="askQuick(this)">What if a patient cancels?</button>
+    <button onclick="askQuick(this)">Am I an employee or contractor?</button>
+    <button onclick="askQuick(this)">Can I treat patients privately?</button>
+    <button onclick="askQuick(this)">When do I get paid?</button>
+    <button onclick="askQuick(this)">How quickly must I complete notes?</button>
+    <button onclick="askQuick(this)">How long are evaluations?</button>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="Ask a question about the contract…" onkeydown="if(event.key==='Enter')sendMessage()">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+  <div class="disclaimer">This tool provides general guidance based on the standard provider contract. For specific legal questions, please consult leadership or legal counsel.</div>
+</div>
+
+<script>
+// ─── Contract Knowledge Base ───
+const KB = [
+  {
+    keywords: ["pay","paid","compensation","rate","money","earn","salary","wage","reimburs","how much","hourly","per hour","income"],
+    answer: `Providers are reimbursed at an <strong>hourly rate for clinical services</strong> rendered to patients. Rates vary by state and are outlined in your individual Exhibit B.\n\n• <strong>Follow-up / Ongoing sessions</strong> are booked for 1 hour (45 min patient-facing + 15 min documentation).\n• <strong>Evaluations</strong> are booked for 1.5 hours (60–75 min patient-facing + remaining for documentation) and are compensated at a higher rate.\n• <strong>Late cancellations / No-shows</strong> (within 24 hours) are reimbursed at a reduced rate.\n\nPlease refer to your <strong>Exhibit B</strong> for your specific compensation rates.`,
+    ref: "Exhibit B — Compensation"
+  },
+  {
+    keywords: ["when paid","pay period","pay cycle","payroll","pay schedule","payment schedule","pay date","direct deposit","monthly pay","bi-weekly","biweekly","every two weeks"],
+    answer: `Providers are paid <strong>bi-weekly</strong>. All session notes must be <strong>signed and locked</strong> to receive payment.\n\n<em>Note: The current contract language references monthly pay periods — this is being updated to reflect the bi-weekly schedule.</em>`,
+    ref: "Exhibit B, Section 1"
+  },
+  {
+    keywords: ["terminat","end contract","quit","cancel contract","leave","resign","notice period","30 day"],
+    answer: `Either party may terminate the agreement <strong>with or without cause</strong> upon <strong>30 days' prior written notice</strong>.\n\nThe Group may terminate <strong>immediately</strong> if the provider:\n• Has their license suspended, revoked, or restricted\n• Is indicted, arrested, or convicted of a felony\n• Receives a Medicare/Medicaid sanction\n• Poses a risk to patient safety\n• Does not meet the requirements of Exhibit A or Exhibit C\n\nUpon termination, any medical privileges or credentialing obtained to treat Group patients are automatically and immediately terminated as well.`,
+    ref: "Section 5 — Termination"
+  },
+  {
+    keywords: ["onboard","getting started","start","background check","npi","caqh","training","new provider","begin"],
+    answer: `Providers must complete <strong>all onboarding tasks within 10 business days</strong> of offer acceptance. These tasks include:\n\n• Completing and clearing a <strong>background check</strong>\n• Enrolling with <strong>payroll and HR systems</strong>\n• Establishing <strong>NPI and CAQH profiles</strong> for insurance\n• Completing a <strong>Coral Care profile</strong>\n• Completing all <strong>training modules</strong>\n\nThe contract is contingent on completing all of these steps.`,
+    ref: "Exhibit A, Section 1"
+  },
+  {
+    keywords: ["malpractice","liability insurance","insurance","coverage","claims","professional liability"],
+    answer: `The Group provides <strong>professional liability (malpractice) insurance</strong> for the provider on a <strong>claims-made basis</strong>, solely for services performed under this agreement. Coverage is consistent with commercially reasonable industry standards.\n\nImportant: This coverage applies <strong>only to incidents arising out of services performed for Coral Care patients</strong>. If state law requires additional insurance, the provider must maintain that at their own expense.`,
+    ref: "Section 9 — Professional Liability Insurance"
+  },
+  {
+    keywords: ["cancel","no show","no-show","missed","cancellation","late cancel"],
+    answer: `If a patient cancels within <strong>24 hours</strong> of the scheduled time or fails to show up, the provider is reimbursed at a <strong>reduced rate</strong> (see your Exhibit B for the specific amount).\n\nA canceled session is defined as an appointment that is no longer occurring per the family's request <strong>and</strong> no new appointment is scheduled to make up for it.\n\nProviders are also responsible for informing patients of their own need to reschedule/cancel <strong>24 hours in advance</strong>.`,
+    ref: "Exhibit B, Section 3 & Exhibit A, Section 2"
+  },
+  {
+    keywords: ["employee","contractor","independent","1099","w2","benefits","employment status","tax"],
+    answer: `Providers are classified as <strong>independent contractors</strong>, not employees. Key implications:\n\n• You will receive an annual <strong>IRS Form 1099</strong> (not a W-2)\n• You are <strong>not eligible for Group benefit programs</strong>\n• You are responsible for your own <strong>self-employment taxes</strong>, Social Security, worker's compensation, health/disability insurance, and unemployment compensation\n• You have <strong>complete control over medical judgment decisions</strong>`,
+    ref: "Sections 2 & 14"
+  },
+  {
+    keywords: ["private practice","private patient","circumvent","divert","non-circumvention","compete","own patient","steal","treat outside","personal patient"],
+    answer: `During the term of the agreement <strong>and for one year after termination</strong>, providers may <strong>not</strong>:\n\n• Direct or divert any Group patient away from Coral Care\n• Treat any Group patient through a private practice\n• Contact Group patients outside of the agreement to circumvent Coral Care\n\nWritten consent from the Group is required for any exceptions. Breach of this provision may result in the Group seeking injunctive relief.`,
+    ref: "Sections 6.E.iv & 17 — Non-Circumvention"
+  },
+  {
+    keywords: ["note","documentation","record","medical record","chart","48 hour","document","charting","session note","complete note","locked"],
+    answer: `Medical records must be completed within <strong>48 hours</strong> of the session.\n\n<strong>Important:</strong> If a medical record is completed <strong>more than 30 days</strong> after the session, the provider <strong>will not be paid</strong> for that session. The Group may also withhold or reduce payment for failure to timely and/or completely finalize documentation.\n\nAll medical records are the <strong>property of the Group</strong>.`,
+    ref: "Sections 6.C, 8 & 16"
+  },
+  {
+    keywords: ["evaluation","eval","assessment","initial eval","new patient eval","eval rate","evaluation rate","eval pay"],
+    answer: `Evaluations are booked for <strong>1.5 hours</strong> total:\n\n• <strong>60–75 minutes</strong> of patient-facing time (depending on complexity and clinical need)\n• Remaining time dedicated to session documentation\n• Evaluations are compensated at a <strong>higher rate than ongoing sessions</strong> — see your Exhibit B for the specific amount`,
+    ref: "Exhibit B, Section 2b"
+  },
+  {
+    keywords: ["schedul","availability","hours","minimum hour","time requirement","caseload","booking","appointment request"],
+    answer: `There is <strong>no minimum time requirement</strong> (though minimums are subject to periodic updates). However:\n\n• Providers must accurately communicate their availability and <strong>provide 2 weeks' notice</strong> (with approval) for any decrease in hourly availability\n• Providers must respond to appointment requests on the platform within <strong>1 business day</strong>\n• Providers set a <strong>radius for appointments</strong> — a greater radius increases the likelihood of reaching full utilization\n• All availability changes must be updated within the <strong>Coral Care profile</strong>`,
+    ref: "Sections 3, Exhibit A — Sections 2-5 & 8"
+  },
+  {
+    keywords: ["self-pay","self pay","bonus","extra","referral","bring patient","own patient referral","additional payment"],
+    answer: `Upon signing, providers may be eligible for an <strong>additional per-session bonus</strong> for each <strong>self-pay patient they bring onto the platform during onboarding</strong>.\n\nConditions:\n• The bonus applies <strong>only to self-pay sessions</strong>\n• The referred family's names and contact details must be provided during onboarding\n• First appointments must be booked during the onboarding process\n• The bonus applies only to <strong>completed sessions with completed notes</strong>\n• The bonus <strong>stops</strong> once the patient begins paying via insurance\n\nSee your <strong>Exhibit B</strong> for the specific bonus amount.`,
+    ref: "Exhibit B, Section 4"
+  },
+  {
+    keywords: ["bill","billing","collect","collection","fee","assign","who bills","claim"],
+    answer: `Providers may <strong>not</strong> bill any patient, governmental agency, or third-party payer directly for services rendered under this agreement.\n\nThe Group has the <strong>exclusive right to bill and collect</strong> from all patients, health plans, governmental agencies, and third-party payers. Providers must cooperate by providing all necessary information for billing and must comply with all billing laws and regulations.\n\nBy signing, the provider appoints the Group as <strong>attorney-in-fact</strong> with authority to bill, receive payments, and endorse checks on the provider's behalf.`,
+    ref: "Section 12 — Billing and Collection"
+  },
+  {
+    keywords: ["confidential","nda","secret","disclose","share","privacy","hipaa","proprietary"],
+    answer: `Providers must maintain <strong>strict confidentiality</strong> of all proprietary or confidential Group information, including:\n\n• Patient information (as required by <strong>HIPAA/HITECH</strong> and applicable state law)\n• Pricing of services, supplies, and equipment\n• The agreement itself and its terms\n\nProviders may <strong>not</strong> disclose confidential information to third parties except with prior written consent from the Group or as required by law.`,
+    ref: "Section 13 — Confidentiality"
+  },
+  {
+    keywords: ["credential","recredential","cred status","application status","credentialing process","verification","caqh","payer enrollment","enrolled"],
+    answer: `Providers must demonstrate timely responsiveness (within <strong>2 business days</strong>) to the Coral Care team regarding credentialing procedures and complete all steps outlined by the credentialing team.\n\nProvider rights during credentialing:\n• <strong>Review information</strong> obtained from outside sources (except NPDB reports and peer references)\n• <strong>Correct erroneous information</strong> — you'll be notified within 5 days if information varies from what you submitted\n• <strong>Check application status</strong> at any time upon request\n• Receive <strong>final decision notification</strong> within 5 business days (by email for approval; by email + letter for denial)\n\nBy signing, providers also authorize Coral Care to share personal information with payers and credential verification organizations, and to complete/modify information within their CAQH account.`,
+    ref: "Sections 22 & 23, Exhibit A Section 7"
+  },
+  {
+    keywords: ["telemedicine","telehealth","virtual","video","remote","in person","in-person","location","geographic"],
+    answer: `Providers may deliver services <strong>in person or via telemedicine</strong>. For telehealth services, providers must:\n\n• <strong>Validate patient identity and geographic location</strong> at the time of the consult\n• Provide verification of the provider's credentials to the patient\n• If the patient needs an in-person exam, <strong>recommend they see a professional in person</strong> and document the determination\n• Comply with telemedicine practice standards of the state board(s) where the provider is licensed and the patient is located\n• <strong>Not prescribe</strong> any prescriptions not valid or allowed via telemedicine`,
+    ref: "Section 6.E — Duties and Responsibilities"
+  },
+  {
+    keywords: ["emergency","911","urgent","crisis","emergent"],
+    answer: `If at any time during a consultation the provider determines a patient needs <strong>emergency medical care</strong>, the provider must take steps to ensure the patient is referred to an <strong>emergency department</strong> for screening, stabilization, and treatment — and/or <strong>dials 911</strong>.`,
+    ref: "Section 6.E.iii"
+  },
+  {
+    keywords: ["govern","law","jurisdiction","court","legal","dispute","sue","lawsuit","venue","new york"],
+    answer: `The agreement is governed by the laws of the <strong>State of New York</strong>. Both parties consent to exclusive jurisdiction of federal or state courts in <strong>Westchester County, New York</strong>. The prevailing party in any dispute may recover attorneys' fees and costs.`,
+    ref: "Section 20 — Governing Law and Venue"
+  },
+  {
+    keywords: ["renew","renewal","term","length","duration","how long","contract length","one year","auto renew"],
+    answer: `The agreement term is <strong>one (1) year</strong> from the Effective Date. It <strong>automatically renews</strong> for additional one-year periods unless terminated as outlined in the agreement (30 days' written notice by either party, or immediate termination by the Group under certain conditions).`,
+    ref: "Section 4 — Term"
+  },
+  {
+    keywords: ["indemnif","hold harmless","liable","liability"],
+    answer: `The provider must <strong>indemnify and hold harmless</strong> the Group (including its directors, officers, agents, and employees) from all claims, losses, damages, liabilities, costs, and expenses (including attorney fees) arising from:\n\n• The provider's acts or omissions within the scope of the agreement\n• The provider's breach of the agreement terms\n\nThis obligation <strong>survives termination</strong> of the agreement.`,
+    ref: "Section 10 — Indemnification"
+  },
+  {
+    keywords: ["assign","transfer","delegate","sell contract"],
+    answer: `The provider's duties and obligations are <strong>personal</strong> and <strong>may not be assigned or delegated</strong> without prior written consent from the Group. Any attempt to do so is void.\n\nHowever, the Group <strong>may assign</strong> the agreement (or any part of it) without the provider's written consent.`,
+    ref: "Section 24.d — Assignment and Delegation"
+  },
+  {
+    keywords: ["prescription","prescrib","pharmacy","rx","medication","controlled substance","e-prescrib"],
+    answer: `When prescribing medication or devices, providers must comply with the laws and regulations of the state board(s) where they are licensed and where the patient is located.\n\nKey rules:\n• Providers <strong>may not prescribe</strong> any prescriptions not valid or allowed via telemedicine\n• Providers must always honor the patient's <strong>freedom of choice of pharmacy</strong>\n• Electronic prescriptions must comply with applicable state and federal regulations\n• If hard-copy prescriptions are needed, providers are responsible for having their <strong>own prescription pads</strong> with proper licensing credentials`,
+    ref: "Section 6.E.v, 6.E.vi & Exhibit C.xi"
+  },
+  {
+    keywords: ["breach","material breach","violation","fired","removed","removal","kicked off","removed from platform"],
+    answer: `A <strong>material breach</strong> includes (but is not limited to):\n\n• Use of alcohol/substances impairing job performance\n• Unlawful or unnecessary prescribing of narcotics/controlled substances\n• Arrest or conviction for a felony\n• Findings of unprofessional or unethical conduct\n• License suspension, revocation, or restriction\n• Failure to maintain professional certification or continuing education\n• Being excluded from federal programs (Medicare/Medicaid)\n• Conduct presenting danger to patient care quality\n• Repeated poor attitude or inability to cooperate\n\nProviders can also face <strong>removal from the platform</strong> if effective communication standards are not met (e.g., not responding to appointment requests within 1 business day).`,
+    ref: "Exhibit C — Material Breach & Exhibit A, Section 8"
+  },
+  {
+    keywords: ["survive","after termination","post-termination","what survives"],
+    answer: `The following sections <strong>survive</strong> expiration or termination of the agreement: <strong>Sections 5, 7, and 10 through 23</strong>. This includes termination terms, independent medical judgment, indemnification, billing, confidentiality, non-circumvention, credentialing, and more.`,
+    ref: "Section 24.f — Survival"
+  },
+  {
+    keywords: ["radius","travel","distance","location","area","geography","service area"],
+    answer: `Providers are required to set a <strong>radius for appointments</strong>. The greater the radius, the more likely a provider is to reach <strong>full utilization</strong>.\n\nIf a provider has indicated willingness to travel to a specific radius and confirmed ability to treat clients from a certain age range or with specific diagnoses, they are <strong>expected to accept clients who fit these criteria</strong>.`,
+    ref: "Exhibit A, Sections 3, 5 & 6"
+  },
+  {
+    keywords: ["accept client","decline client","approve","new client","new patient","patient match","refuse","reject"],
+    answer: `Providers <strong>approve all new clients</strong> before bookings are confirmed. However, if a provider has indicated willingness to travel to a specific radius and confirmed ability to treat certain age ranges or diagnoses, they are <strong>expected to accept clients who fit those criteria</strong>.\n\nProviders must respond to appointment requests within <strong>1 business day</strong> — whether accepting or declining — and also respond to the Coral Care team about potential matches within 1 business day.`,
+    ref: "Exhibit A, Sections 5 & 8"
+  },
+  {
+    keywords: ["respond","response time","communication","reply","business day","get back"],
+    answer: `Providers are expected to respond within the following timeframes:\n\n• <strong>Appointment requests</strong> on the platform: within <strong>1 business day</strong> (accept or decline)\n• <strong>Potential matches</strong> from the Coral Care team: within <strong>1 business day</strong>\n• <strong>Credentialing procedures</strong>: within <strong>2 business days</strong>\n• <strong>Supplemental documents/agreements</strong>: within <strong>10 business days</strong> of presentation\n\nFailure to meet communication standards can result in <strong>removal from the platform</strong>.`,
+    ref: "Exhibit A, Sections 7 & 8; Exhibit C.x"
+  },
+  {
+    keywords: ["coral care","cc therapy","who","company","group","entity","delaware","management"],
+    answer: `<strong>CC Therapy Group, P.A.</strong> is a Delaware professional corporation that enters into the provider agreement. Its management company is <strong>Coral Care, Inc.</strong>\n\nThe agreement is signed by Michael Scahill (President), with the company address at 145 Palisade Street, Suite 200, Dobbs Ferry, NY 10522.`,
+    ref: "Agreement Preamble & Signature Block"
+  },
+  {
+    keywords: ["peer review","quality","competence","conduct review"],
+    answer: `Any information regarding the provider's medical competence or professional conduct obtained during credentialing, quality assessment, or conduct review may be shared among the Group, its affiliates, and Delegating Entities.\n\nBy signing, providers extend <strong>absolute immunity</strong> to the Group for disclosing credentialing information in good faith and agree not to sue for such disclosures. If suit is filed in violation of this provision, the provider is responsible for the Group's attorneys' fees and costs.`,
+    ref: "Section 15 — Peer Review"
+  },
+  {
+    keywords: ["non-discrimination","discrimination","protected","equal","diversity"],
+    answer: `Providers must provide prompt and professional medical services to patients <strong>regardless of age, sex, race, religion, disability, color, national origin, or any other status protected by applicable law</strong>. Both parties agree that services will be provided without discrimination.`,
+    ref: "Sections 6.H & 24.c"
+  },
+  {
+    keywords: ["amend","change","modify","update contract","alter"],
+    answer: `The agreement may be amended only by a <strong>written agreement signed by both parties</strong>. However, the Group is permitted to update its Terms of Use and Privacy Policy from time to time (which are incorporated by reference). The Group also <strong>reserves the right to modify the terms</strong> of the agreement at any time.`,
+    ref: "Section 21 — Entire Agreement; Amendment"
+  }
+];
+
+// ─── Matching Logic ───
+function findAnswer(query) {
+  const q = query.toLowerCase().replace(/[?!.,;:'"]/g, '');
+  const words = q.split(/\s+/);
+
+  let best = null;
+  let bestScore = 0;
+
+  for (const entry of KB) {
+    let score = 0;
+    for (const kw of entry.keywords) {
+      // Exact substring match in query
+      if (q.includes(kw)) {
+        score += kw.split(/\s+/).length * 3; // multi-word keywords score higher
+      }
+      // Partial word matches
+      for (const w of words) {
+        if (w.length > 3 && kw.includes(w)) score += 1;
+        if (kw.length > 3 && w.includes(kw)) score += 2;
+      }
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = entry;
+    }
+  }
+
+  // Also check for second-best to provide related info
+  if (bestScore >= 2 && best) {
+    return best;
+  }
+  return null;
+}
+
+// ─── Chat Functions ───
+const chatArea = document.getElementById('chatArea');
+
+function addMessage(text, isUser) {
+  const div = document.createElement('div');
+  div.className = `message ${isUser ? 'user-msg' : 'bot-msg'}`;
+  div.innerHTML = text;
+  chatArea.appendChild(div);
+  chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function showTyping() {
+  const div = document.createElement('div');
+  div.className = 'typing-indicator';
+  div.id = 'typing';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  chatArea.appendChild(div);
+  chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('typing');
+  if (el) el.remove();
+}
+
+function sendMessage() {
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, true);
+  input.value = '';
+  showTyping();
+
+  setTimeout(() => {
+    removeTyping();
+    const result = findAnswer(text);
+
+    if (result) {
+      const html = result.answer.replace(/\n/g, '<br>') +
+        `<br><span class="section-ref">📄 ${result.ref}</span>`;
+      addMessage(html, false);
+    } else {
+      addMessage(
+        `I'm not sure I have a specific answer for that. Here are some things I can help with:<br><br>` +
+        `• <strong>Compensation & pay</strong> — rates, schedules, bonuses<br>` +
+        `• <strong>Termination</strong> — notice periods, immediate termination<br>` +
+        `• <strong>Onboarding</strong> — background checks, NPI, training<br>` +
+        `• <strong>Insurance</strong> — malpractice coverage<br>` +
+        `• <strong>Scheduling & availability</strong> — response times, radius<br>` +
+        `• <strong>Documentation</strong> — note deadlines, medical records<br>` +
+        `• <strong>Credentialing</strong> — process, rights, timelines<br>` +
+        `• <strong>Non-circumvention</strong> — treating patients privately<br>` +
+        `• <strong>Confidentiality & HIPAA</strong><br>` +
+        `• <strong>Billing</strong> — who bills, collections<br><br>` +
+        `Try rephrasing your question, or ask about one of these topics!`,
+        false
+      );
+    }
+  }, 600 + Math.random() * 400);
+}
+
+function askQuick(btn) {
+  document.getElementById('userInput').value = btn.textContent;
+  sendMessage();
+}
+</script>
+</body>
+</html>
