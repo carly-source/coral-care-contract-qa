@@ -234,6 +234,7 @@
     <button onclick="askQuick(this)">When do I get paid?</button>
     <button onclick="askQuick(this)">How quickly must I complete notes?</button>
     <button onclick="askQuick(this)">How long are evaluations?</button>
+    <button onclick="askQuick(this)">What services are covered?</button>
   </div>
 
   <div class="input-area">
@@ -278,7 +279,7 @@ const KB = [
   },
   {
     keywords: ["employee","contractor","independent","1099","w2","benefits","employment status","tax"],
-    answer: `Providers are classified as <strong>independent contractors</strong>, not employees. Key implications:\n\n• You will receive an annual <strong>IRS Form 1099</strong> (not a W-2)\n• You are <strong>not eligible for Group benefit programs</strong>\n• You are responsible for your own <strong>self-employment taxes</strong>, Social Security, worker's compensation, health/disability insurance, and unemployment compensation\n• You have <strong>complete control over medical judgment decisions</strong>`,
+    answer: `Providers are classified as <strong>independent contractors</strong>, not employees. Key implications:\n\n• You will receive an annual <strong>IRS Form 1099</strong> (not a W-2)\n• You are <strong>not eligible for Group benefit programs</strong>\n• You are responsible for your own <strong>self-employment taxes</strong>, Social Security, worker's compensation, health/disability insurance, and unemployment compensation\n• You have <strong>complete control over clinical judgment decisions</strong>`,
     ref: "Sections 2 & 14"
   },
   {
@@ -322,9 +323,9 @@ const KB = [
     ref: "Sections 22 & 23, Exhibit A Section 7"
   },
   {
-    keywords: ["telemedicine","telehealth","virtual","video","remote","in person","in-person","location","geographic"],
-    answer: `Providers may deliver services <strong>in person or via telemedicine</strong>. For telehealth services, providers must:\n\n• <strong>Validate patient identity and geographic location</strong> at the time of the consult\n• Provide verification of the provider's credentials to the patient\n• If the patient needs an in-person exam, <strong>recommend they see a professional in person</strong> and document the determination\n• Comply with telemedicine practice standards of the state board(s) where the provider is licensed and the patient is located\n• <strong>Not prescribe</strong> any prescriptions not valid or allowed via telemedicine`,
-    ref: "Section 6.E — Duties and Responsibilities"
+    keywords: ["telemedicine","telehealth","virtual","video","remote","in person","in-person","location","geographic","in home","in-home","home"],
+    answer: `Services are delivered <strong>primarily on an in-person, in-home basis</strong>. Telehealth is available <strong>only to the extent Group authorizes it</strong>, and providers must comply with all applicable telehealth laws and Group's telehealth policies.\n\nFor authorized telehealth services, providers must:\n\n• <strong>Validate patient identity and geographic location</strong> at the time of the consult\n• Provide verification of the provider's credentials to the patient\n• If the patient needs an in-person evaluation or intervention, <strong>recommend they see a professional in person</strong> and document the determination\n• Comply with the laws of the applicable state licensing board(s) where the provider is licensed and the patient is located`,
+    ref: "Sections 1 & 6.E — Scope of Services & Duties"
   },
   {
     keywords: ["emergency","911","urgent","crisis","emergent"],
@@ -352,13 +353,13 @@ const KB = [
     ref: "Section 24.d — Assignment and Delegation"
   },
   {
-    keywords: ["prescription","prescrib","pharmacy","rx","medication","controlled substance","e-prescrib"],
-    answer: `When prescribing medication or devices, providers must comply with the laws and regulations of the state board(s) where they are licensed and where the patient is located.\n\nKey rules:\n• Providers <strong>may not prescribe</strong> any prescriptions not valid or allowed via telemedicine\n• Providers must always honor the patient's <strong>freedom of choice of pharmacy</strong>\n• Electronic prescriptions must comply with applicable state and federal regulations\n• If hard-copy prescriptions are needed, providers are responsible for having their <strong>own prescription pads</strong> with proper licensing credentials`,
-    ref: "Section 6.E.v, 6.E.vi & Exhibit C.xi"
+    keywords: ["scope","services","what services","slp","ot","pt","speech","occupational","physical therapy","discipline","type of service"],
+    answer: `The Services covered under this agreement include <strong>speech-language pathology, occupational therapy, and/or physical therapy</strong> within the provider's discipline.\n\nServices are delivered <strong>primarily on an in-person, in-home basis</strong>. Telehealth delivery is available only to the extent authorized by the Group.\n\nProviders must deliver services consistent with the <strong>scope of practice</strong> of their specialty and in accordance with the standards of care of a licensed provider or therapist in that community.`,
+    ref: "Section 1 — Scope of Services"
   },
   {
     keywords: ["breach","material breach","violation","fired","removed","removal","kicked off","removed from platform"],
-    answer: `A <strong>material breach</strong> includes (but is not limited to):\n\n• Use of alcohol/substances impairing job performance\n• Unlawful or unnecessary prescribing of narcotics/controlled substances\n• Arrest or conviction for a felony\n• Findings of unprofessional or unethical conduct\n• License suspension, revocation, or restriction\n• Failure to maintain professional certification or continuing education\n• Being excluded from federal programs (Medicare/Medicaid)\n• Conduct presenting danger to patient care quality\n• Repeated poor attitude or inability to cooperate\n\nProviders can also face <strong>removal from the platform</strong> if effective communication standards are not met (e.g., not responding to appointment requests within 1 business day).`,
+    answer: `A <strong>material breach</strong> includes (but is not limited to):\n\n• Use of alcohol/substances impairing job performance\n• Unlawful or unprofessional conduct, or conduct that exceeds the scope of the provider's licensure\n• Arrest or conviction for a felony\n• Findings of unprofessional or unethical conduct\n• License suspension, revocation, or restriction\n• Failure to maintain professional certification or continuing education\n• Being excluded from federal programs (Medicare/Medicaid)\n• Conduct presenting danger to patient care quality\n• Repeated poor attitude or inability to cooperate\n\nProviders can also face <strong>removal from the platform</strong> if effective communication standards are not met (e.g., not responding to appointment requests within 1 business day).`,
     ref: "Exhibit C — Material Breach & Exhibit A, Section 8"
   },
   {
@@ -388,12 +389,12 @@ const KB = [
   },
   {
     keywords: ["peer review","quality","competence","conduct review"],
-    answer: `Any information regarding the provider's medical competence or professional conduct obtained during credentialing, quality assessment, or conduct review may be shared among the Group, its affiliates, and Delegating Entities.\n\nBy signing, providers extend <strong>absolute immunity</strong> to the Group for disclosing credentialing information in good faith and agree not to sue for such disclosures. If suit is filed in violation of this provision, the provider is responsible for the Group's attorneys' fees and costs.`,
+    answer: `Any information regarding the provider's <strong>professional competence</strong> or professional conduct obtained during credentialing, quality assessment, or conduct review may be shared among the Group, its affiliates, and Delegating Entities.\n\nBy signing, providers extend <strong>absolute immunity</strong> to the Group for disclosing credentialing information in good faith and agree not to sue for such disclosures. If suit is filed in violation of this provision, the provider is responsible for the Group's attorneys' fees and costs.`,
     ref: "Section 15 — Peer Review"
   },
   {
     keywords: ["non-discrimination","discrimination","protected","equal","diversity"],
-    answer: `Providers must provide prompt and professional medical services to patients <strong>regardless of age, sex, race, religion, disability, color, national origin, or any other status protected by applicable law</strong>. Both parties agree that services will be provided without discrimination.`,
+    answer: `Providers must provide prompt and professional services to patients <strong>regardless of age, sex, race, religion, disability, color, national origin, or any other status protected by applicable law</strong>. Both parties agree that services will be provided without discrimination.`,
     ref: "Sections 6.H & 24.c"
   },
   {
